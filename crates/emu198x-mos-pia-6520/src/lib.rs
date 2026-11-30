@@ -519,6 +519,11 @@ mod tests {
 
         pia.set_cb1(true);
         assert!(pia.irq_b1);
+
+        // Falling edge should not trigger
+        pia.irq_b1 = false;
+        pia.set_cb1(false);
+        assert!(!pia.irq_b1);
     }
 
     #[test]
